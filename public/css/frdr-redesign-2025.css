@@ -5385,7 +5385,6 @@ input[type="checkbox"] {
    NEW USER SUBMISSION FORM
    ======================================== */
 
-.apply-form { margin-bottom: 30px; }
 .sub-label { font-weight: normal; margin: 0px; padding: 0px; }
 
 .apply-form-body .form-group,
@@ -5393,13 +5392,9 @@ input[type="checkbox"] {
     margin-bottom: 20px;
 }
 
-.apply-form-body .form-control {
-    border-radius: var(--border-radius-sm);
-}
-
 .apply-form-body .sub-label {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
 }
 .align-checkbox { margin-top: 14px !important; }
 .right-label { text-align: right; }
@@ -5416,12 +5411,12 @@ button.notification-button {
 
 iframe.policy {
     width: 100%;
-    height: 400px;
+    height: 200px;
     border: 1px solid var(--gray-500);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
-.policy-content { margin-bottom: 50px; }
+.policy-content { margin-bottom: 24px; }
 
 select.crdc, select.geo {
     padding: 8px 7px;
