@@ -4960,7 +4960,7 @@ form#submit_new_dataset {
 
 @media (max-width: 992px) {
     #quota-usage tr { display: flex; flex-wrap: wrap; }
-    #quota-usage td { width: 100%; }
+    #quota-usage th, #quota-usage td { width: 100%; }
     #quota-usage { border-bottom: solid 2px var(--gray-400); }
 }
 
