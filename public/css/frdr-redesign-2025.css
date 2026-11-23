@@ -4789,10 +4789,17 @@ div.twitter-typeahead {
     background-color: var(--color-white);
     border-bottom: 1px solid #000;
     border-radius: 9px 9px 0px 0px;
+    line-height: var(--line-height-heading);
 }
 
 .card-header-title {
     margin: 0;
+}
+
+.card.notification .card-header-title {
+    display: inline;
+    font: inherit;
+    color: inherit;
 }
 
 .card.notification > .card-body {
