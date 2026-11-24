@@ -1016,6 +1016,7 @@ a.lang-btn.d-lg-block {
 .alert.alert-success:not(:has(.alert-label))::before { content: var(--alert-label-success, none); }
 .alert.alert-danger:not(:has(.alert-label))::before { content: var(--alert-label-danger, none); }
 
+.alert.alert-no-label::before,
 .alert.alert-info.instructions-box::before { content: none; }
 
 .alert a:hover,
@@ -1751,34 +1752,6 @@ a.social-media-icon {
 .btn-secondary-tuatara.disabled {
     opacity: 0.4;
     cursor: not-allowed;
-}
-
-/* ========================================
-   SAVE BUTTON (Secondary Button, Primary Action, smaller than btn-primary)
-   ======================================== */
-
-.btn-save {
-    background-color: var(--color-tomorrow-gold);
-    color: var(--color-tuatara);
-    font-size: var(--font-size-h4);
-    font-weight: var(--font-weight-normal);
-    padding: 8px 16px;
-    border: 1px solid transparent;
-}
-
-.btn-save:hover,
-.btn-save:focus-visible {
-    background-color: var(--color-desaturated-gold);
-    color: var(--color-tuatara);
-    text-decoration: none;
-    border: 1px solid transparent;
-}
-
-.btn-save:active {
-    background-color: var(--color-desaturated-gold);
-    color: var(--color-tuatara);
-    text-decoration: none;
-    border: 1px solid transparent;
 }
 
 /* ========================================
@@ -3939,6 +3912,10 @@ a.nav-arrow-btn:active {
     background-color: var(--color-blue-stone);
 }
 
+.badge-warning {
+    background-color: var(--color-tomorrow-gold);
+}
+
 .list-group-item .accicon {
     float: right;
     font-size: 20px;
@@ -5533,10 +5510,6 @@ input[type=number] {
 .tt-suggestion.tt-cursor {
     background-color: var(--color-tuatara);
     color: var(--color-white);
-}
-
-.badge-warning {
-    background-color: var(--color-tomorrow-gold);
 }
 
 /* ========================================
