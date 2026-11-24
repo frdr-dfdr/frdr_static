@@ -4736,6 +4736,7 @@ div.twitter-typeahead {
         flex: 0 0 260px;
         background-image: linear-gradient(0deg, #3232232F, var(--color-white));
         min-height: 800px;
+        overflow: hidden; /* clip the rotated .watermark to the sidebar */
     }
 
     .layout-content {
