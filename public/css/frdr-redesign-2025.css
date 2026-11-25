@@ -6399,11 +6399,66 @@ span.collab-perm-inline:has(.text-secondary) {
     gap: 8px;
 }
 
+.collab-card .collab-list-item {
+    padding: 16px 24px;
+}
+
+.collab-card-count {
+    color: var(--gray-700);
+    font-weight: var(--font-weight-normal);
+}
+
+.collab-card-desc {
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+}
+
+.collab-status-col {
+    flex: 0 0 110px;
+}
+
+.collab-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+}
+
+.collab-status--active {
+    background-color: var(--color-success);
+    color: var(--color-success-ink);
+}
+
+.collab-status--pending {
+    background-color: var(--color-wheat);
+    color: var(--color-warning-ink);
+}
+
+.collab-person-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 10px;
+    border-radius: var(--border-radius-full);
+    background-color: var(--gray-200);
+    color: var(--color-tuatara);
+    font-size: var(--font-size-h5);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+}
+
 @media (max-width: 992px) {
     .collab-list-item {
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+    }
+
+    .collab-status-col {
+        flex-basis: auto;
     }
 }
 
