@@ -6660,12 +6660,6 @@ span.collab-perm-inline:has(.text-secondary) {
     align-items: center;
 }
 
-.settings-parent-chevron {
-    margin-left: auto;
-    font-size: var(--font-size-h5);
-    color: var(--gray-600);
-}
-
 .settings-row {
     padding: 14px 0;
     border-bottom: 1px solid var(--gray-300);
@@ -6729,7 +6723,7 @@ span.collab-perm-inline:has(.text-secondary) {
     color: var(--color-crete);
 }
 
-.settings-orcid-id-display {
+.settings-id-box {
     display: flex;
     align-items: center;
     gap: 8px;
