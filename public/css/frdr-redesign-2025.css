@@ -3937,14 +3937,6 @@ a.nav-arrow-btn:active {
     margin: 12px 0 20px;
 }
 
-.badge-primary {
-    background-color: var(--color-blue-stone);
-}
-
-.badge-warning {
-    background-color: var(--color-tomorrow-gold);
-}
-
 .list-group-item .accicon {
     float: right;
     font-size: 20px;
@@ -5031,6 +5023,7 @@ form#submit_new_dataset {
 .badge-published, .badge-completed { background-color: var(--color-success); }
 .badge-needaction { background-color: var(--color-danger); }
 .badge-rejected, .badge-withdrawn, .badge-expired { background-color: var(--gray-400); }
+.badge-primary { background-color: var(--color-tomorrow-gold); color: var(--color-tuatara); }
 
 .card.datasets .status.badge {
     font-size: 100%;
