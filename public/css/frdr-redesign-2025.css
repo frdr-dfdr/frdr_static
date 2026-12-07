@@ -4929,6 +4929,7 @@ form#submit_new_dataset {
 .badge-needaction { background-color: var(--color-danger); }
 .badge-rejected, .badge-withdrawn, .badge-expired { background-color: var(--gray-400); }
 .badge-primary { background-color: var(--color-tomorrow-gold); color: var(--color-tuatara); }
+.badge-success { background-color: var(--color-green); }
 
 .card.datasets .status.badge {
     font-size: 100%;
