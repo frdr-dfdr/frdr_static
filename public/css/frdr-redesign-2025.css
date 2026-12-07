@@ -4013,22 +4013,6 @@ a.nav-arrow-btn:active {
    migrated from frdr-search.css + frdr-admin-search.css
    ======================================== */
 
-.facets-heading {
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    margin-top: 0;
-    color: var(--color-tuatara);
-}
-
-.facets-header {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 0.5rem;
-    padding-top: 0.5rem;
-}
-
 /* Same curve as the card's inner corner (12px card radius - 1px border), so the inset focus ring runs parallel to it */
 .facet-heading-collapse-btn {
     width: 100%;
@@ -4217,13 +4201,11 @@ a.clear-facet-btn {
 /** xl size breakpoint **/
 @media (min-width: 1201px) and (max-width: 1400px) {
     .date-to { float: right; }
-    .date-control { align-content: center; display: flex; justify-content: center; }
 }
 
 /** > xl size breakpoint **/
 @media (min-width: 1401px) {
     .date-to { float: right; }
-    .date-control { align-content: center; display: flex; justify-content: center; }
 }
 
 #main-container {
@@ -4306,20 +4288,8 @@ a.clear-facet-btn {
     min-width: min-content;
 }
 
-button.dropdown-item.fieldname {
-    display: block;
-    padding: 0.25rem 8px;
-    text-decoration: none;
-}
-
 a.load-more {
     text-decoration: underline;
-    padding: 0.25rem 8px;
-}
-
-a.load-more:hover, a.load-more:focus, a.load-more:active {
-    color: var(--color-tomorrow-gold);
-    background: none;
 }
 
 div.twitter-typeahead {
@@ -4370,51 +4340,6 @@ div.twitter-typeahead {
     padding: 12px 20px;
 }
 
-.btn-teal-pill {
-    background-color: var(--color-blue-stone);
-    color: var(--color-white);
-    border: none;
-    border-radius: var(--border-radius-full);
-    padding: 10px 24px;
-    font-size: 14px;
-    font-weight: var(--font-weight-semibold);
-    text-transform: none;
-    letter-spacing: 0.5px;
-    line-height: 1.2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 200px;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.btn-teal-pill .fas {
-    transition: transform 0.2s;
-}
-
-.btn-teal-pill[aria-expanded="true"] .fas {
-    transform: rotate(180deg);
-}
-
-.btn-teal-pill:hover {
-    color: var(--color-white);
-    box-shadow: 0 4px 12px rgba(0, 102, 102, 0.4);
-    transform: translateY(-1px);
-}
-
-.btn-teal-pill:focus {
-    color: var(--color-white);
-}
-
-.btn-teal-pill i {
-    transition: transform 0.3s ease;
-}
-
-.btn-teal-pill:hover i {
-    transform: translateY(1px);
-}
-
 .navbar-search > .container {
     margin: 20px auto;
     width: 100%;
@@ -4455,65 +4380,11 @@ div.twitter-typeahead {
     .search-bar-row {
         flex-wrap: wrap;
     }
-    .btn-teal-pill {
-        flex: 0 0 100%;
-        min-width: unset;
-    }
 }
 
 .advanced-header {
     border-bottom: 1px solid #dee2e6;
     padding-bottom: 15px;
-}
-
-.search-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* Scoped from old global .input-group rule — avoids adding shadow to all Bootstrap input-groups */
-.search-container .input-group {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    border-radius: var(--border-radius-sm);
-}
-
-.search-container .form-control {
-    border: 1px solid var(--gray-400);
-    padding: 15px 20px;
-    font-size: var(--font-size-h3);
-    border-radius: inherit;
-}
-
-.search-container .form-control:focus {
-    box-shadow: none !important;
-    background-color: var(--color-white) !important;
-    border: 1px solid var(--color-tomorrow-gold) !important;
-    outline: none !important;
-}
-
-.search-container .search-button {
-    color: var(--color-white);
-    padding: 15px 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.search-container .search-button .fas {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-}
-
-.search-container .btn:hover {
-    background-color: var(--color-crete);
-    color: var(--color-white);
-}
-
-.search-container .input-group:focus-within {
-    box-shadow: 0 0 0 .2rem rgba(214, 171, 0, 0.25) !important;
 }
 
 .advanced-input {
@@ -4549,7 +4420,7 @@ div.twitter-typeahead {
 }
 
 @media (min-width: 992px) {
-    .advanced-search-fields .advanced-field {
+    .advanced-search-fields .advanced-field:has(> .advanced-field-name) {
         flex: 0 0 230px;
         text-align: right;
     }
@@ -4578,6 +4449,11 @@ div.twitter-typeahead {
 
 .advanced-field {
     width: 200px;
+    flex-shrink: 0;
+}
+
+.operator-field {
+    width: 170px;
     flex-shrink: 0;
 }
 
@@ -4623,14 +4499,12 @@ div.twitter-typeahead {
     transform: rotate(180deg);
 }
 
-/* Search page remove-field button — shape from .nav-arrow-btn, colours from Lunaris .remove-advanced
-   (own class: the admin page also uses .remove_advanced and loads this file) */
 .advanced-remove-btn {
     width: 44px;
     height: 44px;
     border-radius: var(--border-radius-full);
     border: none;
-    background-color: var(--color-mercury); /* Lunaris: #E4E4E4 */
+    background-color: var(--color-mercury);
     color: var(--color-tuatara);
     display: flex;
     align-items: center;
