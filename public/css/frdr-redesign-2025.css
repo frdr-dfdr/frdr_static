@@ -5761,7 +5761,8 @@ input[type=number] {
     border-bottom: 1px solid var(--gray-200);
 }
 
-.sent-card-top h1:focus {
+.sent-card-top h1:focus,
+#submit-complete-heading:focus {
     outline: none;
 }
 .sent-check-icon {
@@ -6000,8 +6001,10 @@ html:has(.submit-progress-panel) {
     color: var(--gray-700);
 }
 
-.progress-step--done:hover .progress-step-circle,
-.progress-step--accessible:hover .progress-step-circle {
+a.progress-step--done:hover .progress-step-circle,
+a.progress-step--accessible:hover .progress-step-circle,
+button.progress-step--done:hover .progress-step-circle,
+button.progress-step--accessible:hover .progress-step-circle {
     background: var(--color-desaturated-gold);
     border-color: var(--color-tomorrow-gold);
     color: var(--color-tuatara);
