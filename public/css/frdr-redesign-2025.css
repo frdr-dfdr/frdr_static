@@ -914,6 +914,84 @@ a.lang-btn.d-lg-block {
     color: var(--color-tuatara);
 }
 
+/* Native <select>: same option list as .dropdown-menu--select (hover grey, selected gold).
+   Only where the browser supports a stylable picker (appearance: base-select, Chrome / Edge 135+);
+   other browsers keep their own list. */
+@supports (appearance: base-select) {
+    :where(select:not([multiple]):not([size])),
+    :where(select:not([multiple]):not([size]))::picker(select) {
+        appearance: base-select;
+    }
+
+    /* Keep the arrow on the right of the closed box, on the same line.*/
+    select.form-control:not([multiple]):not([size]),
+    select.crdc,
+    select.geo {
+        display: flex;
+        align-items: center;
+        column-gap: 0.5rem;
+    }
+
+    /* Arrow = Bootstrap .dropdown-toggle::after caret; it does not turn when the list is open */
+    :where(select:not([multiple]):not([size]))::picker-icon {
+        content: "";
+        display: inline-block;
+        width: 0;
+        height: 0;
+        margin-inline-start: auto;
+        border-top: 0.3em solid;
+        border-right: 0.3em solid transparent;
+        border-left: 0.3em solid transparent;
+        border-bottom: 0;
+    }
+
+    :where(select:not([multiple]):not([size])):open::picker-icon {
+        rotate: none;
+    }
+
+    :where(select:not([multiple]):not([size]))::picker(select) {
+        margin-top: 0.125rem;
+        padding: 0;
+        background-color: var(--color-white);
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 0.25rem;
+    }
+
+    /* min-height = one line + padding, so an empty option is as tall as the others */
+    :where(select:not([multiple]):not([size])) option {
+        min-height: calc(1.5em + 0.5rem);
+        padding: 0.25rem 1.5rem;
+        color: var(--color-tuatara);
+    }
+
+    /* No check mark, the gold background marks the selected option */
+    :where(select:not([multiple]):not([size])) option::checkmark {
+        display: none;
+    }
+
+    :where(select:not([multiple]):not([size])) option:not(:disabled):hover,
+    :where(select:not([multiple]):not([size])) option:not(:disabled):focus {
+        background-color: var(--gray-300);
+        color: var(--color-tuatara);
+    }
+
+    /* Same specificity as hover / focus and after it, so the selected option stays gold on hover
+       and when the list opens */
+    :where(select:not([multiple]):not([size])) option:not(:disabled):checked {
+        background-color: var(--color-tomorrow-gold);
+        color: var(--color-tuatara);
+    }
+
+    :where(select:not([multiple]):not([size])) option:focus-visible {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: -2px;
+    }
+
+    :where(select:not([multiple]):not([size])) option:disabled {
+        color: #6C757D;
+    }
+}
+
 /* ========================================
    CARDS & ALERTS
    migrated from frdr-theme.css
@@ -5333,7 +5411,8 @@ iframe.policy {
 .policy-content { margin-bottom: 24px; }
 
 select.crdc, select.geo {
-    padding: 8px 7px;
+    min-height: 38px;
+    padding: 6px 7px;
     margin-top: 3px;
     margin-bottom: 3px;
     background-color: var(--color-white);
