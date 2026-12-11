@@ -5326,21 +5326,6 @@ input[type="checkbox"] {
     margin-right: 0.5rem;
 }
 
-/* Select dropdown: a Bootstrap dropdown used as a form select */
-.select-dropdown .dropdown-toggle {
-    max-width: 100%;
-    white-space: normal;
-    text-align: left;
-}
-
-.select-dropdown .dropdown-menu {
-    max-width: 100%;
-}
-
-.select-dropdown .dropdown-item {
-    white-space: normal;
-}
-
 .table-heading {
     font-weight: var(--font-weight-bold);
 }
@@ -5460,6 +5445,57 @@ div.crdc-label { padding: 7px 7px; margin-top: 3px; margin-bottom: 3px; }
 
 .ui-datepicker .ui-datepicker-prev span, .ui-datepicker .ui-datepicker-next span {
     color: var(--color-tuatara);
+}
+
+/* Datepicker colours — shades of grey instead of the jQuery UI "Redmond" blue theme */
+.ui-datepicker.ui-widget-content {
+    border: var(--card-border);
+    background: var(--color-white);
+    color: var(--color-tuatara);
+}
+
+.ui-datepicker .ui-widget-header {
+    border: none;
+    background: var(--gray-200);
+    color: var(--color-tuatara);
+}
+
+.ui-datepicker .ui-datepicker-prev .ui-icon,
+.ui-datepicker .ui-datepicker-next .ui-icon {
+    filter: brightness(0);
+}
+
+.ui-datepicker .ui-datepicker-prev.ui-state-hover,
+.ui-datepicker .ui-datepicker-next.ui-state-hover {
+    border: 1px solid var(--gray-400);
+    background: var(--gray-300);
+}
+
+.ui-datepicker td .ui-state-default {
+    border: 1px solid var(--gray-200);
+    background: var(--gray-100);
+    color: var(--color-tuatara);
+    font-weight: var(--font-weight-normal);
+    text-decoration: none;
+}
+
+.ui-datepicker td .ui-state-hover {
+    border-color: var(--gray-500);
+    background: var(--gray-300);
+    color: var(--color-tuatara);
+}
+
+.ui-datepicker td .ui-state-highlight {
+    border-color: var(--gray-500);
+    background: var(--gray-400);
+    font-weight: var(--font-weight-bold);
+}
+
+.ui-datepicker td .ui-state-active {
+    border-color: var(--color-tuatara);
+    background: var(--color-tuatara);
+    color: var(--color-white);
+    font-weight: var(--font-weight-bold);
 }
 
 input::-webkit-outer-spin-button,
@@ -5959,8 +5995,11 @@ html:has(.submit-progress-panel) {
     z-index: 1;
 }
 
-.progress-step--done,
-.progress-step--accessible {
+/* Only clickable steps (a / button) — non-clickable steps are divs (e.g. Complete page) */
+a.progress-step--done,
+a.progress-step--accessible,
+button.progress-step--done,
+button.progress-step--accessible {
     cursor: pointer;
 }
 
