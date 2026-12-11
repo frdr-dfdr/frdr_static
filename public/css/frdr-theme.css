@@ -599,6 +599,7 @@ fieldset[disabled] .btn-success.active
     }
 
     .navbar-nav > li > a,
+    .navbar-nav > li > button[data-toggle="dropdown"],
     .navbar-nav .dropdown-menu{
         margin: 0 4px;
     }
@@ -724,7 +725,8 @@ fieldset[disabled] .btn-success.active
   align-items: flex-end;
 }
 
-.navbar-nav > li > a {
+.navbar-nav > li > a,
+.navbar-nav > li > button[data-toggle="dropdown"] {
     -moz-box-sizing: border-box;
     font-weight: 500;
     line-height: 23px;
@@ -733,12 +735,24 @@ fieldset[disabled] .btn-success.active
     text-decoration: none;
 }
 
+/* Dropdown toggles are <button>s (navbar-default.jsp) — remove the browser button look */
+.navbar-nav > li > button[data-toggle="dropdown"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
 /* Search bar in collapsed navbar */
 .navbar-nav > li > form {
     padding: 0rem 0.25rem;
 }
 
-.navbar-nav > li > a:not(.lang-btn) {
+.navbar-nav > li > a:not(.lang-btn),
+.navbar-nav > li > button[data-toggle="dropdown"] {
     display: block;
     padding-right: 1rem;
     padding-left: 1rem;
@@ -751,7 +765,9 @@ fieldset[disabled] .btn-success.active
 }
 
 .navbar-nav > li > a:not(.lang-btn):hover,
-.navbar-nav > li.show > a:not(.lang-btn) {
+.navbar-nav > li.show > a:not(.lang-btn),
+.navbar-nav > li > button[data-toggle="dropdown"]:hover,
+.navbar-nav > li.show > button[data-toggle="dropdown"] {
     color: var(--alliance-primary-tuatara);
     background-color: var(--alliance-primary-gold) !important;
 }
@@ -763,12 +779,14 @@ fieldset[disabled] .btn-success.active
     /* background-color: transparent; */
 }
 
-.navbar-nav > li > a:active {
+.navbar-nav > li > a:active,
+.navbar-nav > li > button[data-toggle="dropdown"]:active {
     color: var(--alliance-primary-tuatara);
     background-color: var(--alliance-primary-gold);
 }
 
-.navbar-nav > li > a:focus {
+.navbar-nav > li > a:focus,
+.navbar-nav > li > button[data-toggle="dropdown"]:focus {
     background-color: var(--alliance-primary-gold);
 }
 
@@ -816,26 +834,31 @@ fieldset[disabled] .btn-success.active
 }
 
 .navbar-dark .navbar-nav > li > a:not(.lang-btn):hover,
-.navbar-dark .navbar-nav > li.show > a:not(.lang-btn) {
+.navbar-dark .navbar-nav > li.show > a:not(.lang-btn),
+.navbar-dark .navbar-nav > li > button[data-toggle="dropdown"]:hover,
+.navbar-dark .navbar-nav > li.show > button[data-toggle="dropdown"] {
     color: var(--alliance-primary-tuatara) !important;
     background-color: var(--white) !important;
     border-radius: 6px;
 }
 
 .navbar-dark .navbar-nav > li > a:link,
-.navbar-dark .navbar-nav > li > a:visited  {
+.navbar-dark .navbar-nav > li > a:visited,
+.navbar-dark .navbar-nav > li > button[data-toggle="dropdown"] {
     color: var(--white);
     text-decoration: none;
     border-radius: 6px;
 }
 
-.navbar-dark .navbar-nav > li > a:active {
+.navbar-dark .navbar-nav > li > a:active,
+.navbar-dark .navbar-nav > li > button[data-toggle="dropdown"]:active {
     color: var(--alliance-primary-tuatara);
     background-color: var(--white);
     border-radius: 6px;
 }
 
-.navbar-dark .navbar-nav > li > a:not(.lang-btn):focus {
+.navbar-dark .navbar-nav > li > a:not(.lang-btn):focus,
+.navbar-dark .navbar-nav > li > button[data-toggle="dropdown"]:focus {
     background-color: var(--white) !important;
     color: var(--alliance-primary-tuatara);
     border-radius: 6px;
@@ -980,10 +1003,7 @@ fieldset[disabled] .btn-success.active
     border-radius: 0;
 }
 
-.navbar-highlight { color:#2191c5 }
-
 .navbar-brand {
-    color: #537eec;
     font-size: 20px;
     font-weight: 400;
     padding-left: 10px;
