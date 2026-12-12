@@ -5460,9 +5460,43 @@ div.crdc-label { padding: 7px 7px; margin-top: 3px; margin-bottom: 3px; }
     color: var(--color-tuatara);
 }
 
+.ui-datepicker select.ui-datepicker-month,
+.ui-datepicker select.ui-datepicker-year {
+    display: inline-flex; /* inline: month and year stay side by side */
+    align-items: center;
+    vertical-align: middle;
+    column-gap: 0.5rem;
+    padding: 2px 6px;
+    border: 1px solid var(--gray-500);
+    border-radius: 0.25rem;
+    background-color: var(--color-white);
+    font-size: var(--font-size-sm);
+}
+
 .ui-datepicker .ui-datepicker-prev .ui-icon,
 .ui-datepicker .ui-datepicker-next .ui-icon {
-    filter: brightness(0);
+    background-image: none;
+    text-indent: 0;
+    font-size: 0;
+    color: var(--color-tuatara);
+}
+
+.ui-datepicker .ui-datepicker-prev .ui-icon::before,
+.ui-datepicker .ui-datepicker-next .ui-icon::before {
+    display: block;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.ui-datepicker .ui-datepicker-prev .ui-icon::before {
+    content: "\f053";
+}
+
+.ui-datepicker .ui-datepicker-next .ui-icon::before {
+    content: "\f054";
 }
 
 .ui-datepicker .ui-datepicker-prev.ui-state-hover,
